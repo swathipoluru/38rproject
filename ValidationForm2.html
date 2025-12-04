@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="">
+    <form name="mytext" onsubmit="return validation()">
+        Name : <input type="text" name="username"> <br><br>
+        Password : <input type="password" name="pword"><br><br>
+        Re-Enter:<input type="password" name="SetPassword"><br><br>
+        <input type="submit" value="Login" name="submit">
+    </form>
+    <script>
+        function validation(){
+        var user=document.mytext.username.value
+        var pword =document.mytext.pword.value
+        var SetWord=document.mytext.SetPassword.value
+
+        if(user==null || user==""){
+            alert("Enter UserName")
+            return false;
+
+        }else if(pword!=SetWord){
+            alert("password is not matched")
+            return false;
+        }
+        else if(pword==SetWord){
+            alert("password is matched")
+            return true;
+        }else{
+            alert("user logged in successfully")
+            return true;
+        }
+    }
+    </script>
+</body>
+</html>

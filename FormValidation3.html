@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+      body {
+    font-family: Arial, sans-serif;
+    background: transparent;
+    /* color:white; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* background-image: url("https://image.slidesdocs.com/responsive-images/background/blue-water-watermark-bubble-waves-powerpoint-background_614d3731d4__960_540.jpg"); */
+    background-image: url("https://png.pngtree.com/background/20230425/original/pngtree-blue-and-white-background-with-blue-lights-and-glitter-picture-image_2477217.jpg");
+   
+   /* background-image: url("https://wallpapers.com/images/hd/baby-blue-light-blue-aesthetic-white-daisy-flowers-vgzwx035v3f7v1zf.jpg"); */
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+form {
+    background:transparent;
+    /* color:white; */
+    padding: 25px 35px;
+    width: 350px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #999;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 8px 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background: #4CAF50;
+    color: white;
+}
+
+button[type="reset"] {
+    background: #f44336;
+    color: white;
+}
+
+.error-message {
+    color: red;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+        .error-message {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: red;
+
+            
+        }
+        .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+    </style>
+</head>
+
+<body>
+   
+<form onSubmit="return FormValidation()">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h3>Form Validation</h3>
+    <label for="name">Name :</label>
+    <input type="text" id="name">
+    <span id="name-error" class="error-message"></span>
+
+    <label for="password">Password :</label>
+    <input type="password" id="password">
+    <span id="password-error" class="error-message"></span>
+
+    <label for="email">Email :</label>
+    <input type="email" id="email">
+    <span id="email-error" class="error-message"></span>
+
+    <label>College :</label>
+    <textarea id="college"></textarea><br>
+
+    <label>Select Any One :</label>
+    <select id="course">
+        <option value="">---Select---</option>
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JS</option>
+        <option>React.Js</option>
+    </select>
+    <span id="course-error" class="error-message"></span>
+
+     <div class="checkbox-row">
+    <label for="check"> Agree</label>
+    <input type="checkbox" id="check">
+    <span id="checkbox-error" class="error-message"></span>
+    </div>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+<script>
+function FormValidation() {
+
+    const name = document.getElementById('name').value;
+    const password = document.getElementById('password').value;
+    const email = document.getElementById('email').value;
+    const course = document.getElementById('course').value;
+    const agree = document.getElementById('check').checked;
+
+    const nameError = document.getElementById('name-error');
+    const passwordError = document.getElementById('password-error');
+    const emailError = document.getElementById('email-error');
+    const courseError = document.getElementById('course-error');
+    const checkboxError = document.getElementById('checkbox-error');
+
+    // Clear previous errors
+    nameError.textContent = "";
+    passwordError.textContent = "";
+    emailError.textContent = "";
+    courseError.textContent = "";
+    checkboxError.textContent = "";
+
+    let isValid = true;
+
+    if (name === "" || name === null) {
+        nameError.textContent = "User Name is Mandatory";
+        isValid = false;
+    }
+
+    if (password === "" || password.length <= 6) {
+        passwordError.textContent = "Password should be more than 6 characters";
+        isValid = false;
+    }
+
+    if (email === "" || !email.includes('@')) {
+        emailError.textContent = "Enter a valid email address";
+        isValid = false;
+    }
+
+    if (course === "") {
+        courseError.textContent = "Please select a course";
+        isValid = false;
+    }
+
+    if (!agree) {
+        checkboxError.textContent = "Please agree to the terms";
+        isValid = false;
+    }
+
+    return isValid;
+}
+</script>
+
+</body>
+</html>
